@@ -6,10 +6,21 @@ from routes.upload import upload_bp
 
 app = Flask(__name__)
 
-# Allow requests from the Vercel frontend (set FRONTEND_URL in Render env vars)
-# Falls back to allowing all origins for local development
-frontend_url = os.environ.get("FRONTEND_URL", "*")
-CORS(app, origins=[frontend_url] if frontend_url != "*" else "*")
+# Allow requests from the Vercel frontend and local dev
+# FRONTEND_URL is set in Render env vars (e.g. https://contentlab-orpin.vercel.app)
+frontend_url = os.environ.get("FRONTEND_URL", "")
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+if frontend_url:
+    allowed_origins.append(frontend_url)
+    # Also allow Vercel preview URLs from the same project
+    allowed_origins.append("https://*.vercel.app")
+
+CORS(app, origins=allowed_origins, supports_credentials=True,
+     allow_headers=["Content-Type", "Authorization"],
+     methods=["GET", "POST", "OPTIONS"])
 
 @app.route("/")
 def home():
