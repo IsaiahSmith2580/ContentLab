@@ -1,8 +1,6 @@
---extra-index-url https://download.pytorch.org/whl/cpu
 flask>=3.1
 flask-cors>=6.0
-torch
-transformers>=4.0
+requests>=2.31
 PyPDF2>=3.0
 python-docx>=1.0
 gunicorn>=23.0
